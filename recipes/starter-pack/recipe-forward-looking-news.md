@@ -85,7 +85,7 @@ Generates a daily forward-looking report based on what trending Polymarket marke
 promptText:
 Create a scheduled recipe:
 - Name: Forward Looking News
-- Execute with agent: gina
+- Execute with agent: predictions
 - Schedule: 0 9 * * *
 - Timezone: my scheduler's local timezone
 - Task: Get the top trending markets on Polymarket across commodities, finance, politics, crypto, culture, and other relevant categories. Synthesize them into a forward-looking news report on what is becoming more likely or less likely based on market odds.
