@@ -2,6 +2,8 @@
 
 Up: [Awesome Gina Index](../../README.md)
 
+For a walkthrough of how Create Mode plans and builds these workflows, plus an index of every example, see the [Workflows README](../../workflows/README.md).
+
 ## Market Data
 
 - [Polymarket Market Hygiene Scan Workflow](../../workflows/polymarket-market-hygiene-scan/README.md) - Scan active markets, deduplicate event variants, and flag thin liquidity books.
