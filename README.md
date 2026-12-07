@@ -6,7 +6,7 @@ Community-curated strategies, recipes, workflows, skills, and filesystem pattern
 
 - [Strategies](docs/categories/strategies.md)
 - [Recipes](docs/categories/recipes.md)
-- [Workflows](docs/categories/workflows.md)
+- [Workflows](workflows/README.md)
 - [Skills](docs/categories/skills.md)
 - [Filesystem](docs/categories/filesystem.md)
 - [Templates](docs/categories/templates.md)
@@ -21,7 +21,7 @@ Community-curated strategies, recipes, workflows, skills, and filesystem pattern
 3. Choose the canonical path by type:
    - `recipe`: `recipes/<subcategory>/<entry-slug>.md`
    - `strategy`: `strategies/<subcategory>/<entry-slug>.md`
-   - `workflow`: `workflows/<workflow-folder>/README.md` with runnable source in `workflows/<workflow-folder>/references/<artifact>@latest.ts`
+   - `workflow`: `workflows/<workflow-folder>/README.md` with runnable source in `workflows/<workflow-folder>/references/<artifact>@latest.ts`. See [workflows/README.md](workflows/README.md) for how Create Mode plans and builds a workflow.
    - `skill` and `filesystem`: `skills/community/<category>/<entry-slug>.md` (default) or `skills/official/<category>/<entry-slug>.md` (synced/exported)
    - `template` (complete bot setups): `templates/<platform>/<template-slug>/README.md`, see [templates/README.md](templates/README.md)
 4. For `recipe`, `strategy`, and `workflow`, include primitive metadata fields: `slug`, `version`, `visibility`, `publicUrl`, and `relationships`.
