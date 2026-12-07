@@ -1,6 +1,14 @@
 # Workflows
 
-This folder holds community workflow examples for Ask Gina. A workflow is a versioned TypeScript `defineWorkflow` file that Gina can validate, dry-run, and schedule. Create Mode is how those workflows get planned and built in the product.
+Gina Workflows was for running automations that you defined either in plain language or in code. You described a job once, as a prompt or as a TypeScript `defineWorkflow` file, and Gina turned it into a versioned workflow it could validate, run, and schedule on your behalf.
+
+Before anything ran for real, you tested the workflow in Gina's sandbox. A sandbox run was a dry run: live data sources and parsing ran normally, but there were no real-money side effects unless you explicitly asked for a live run. Once a dry run passed, you scheduled the workflow to fire on a trigger (for example, when BTC dropped 5%) or on any time interval down to the second: every 30 seconds, every minute, hourly, daily, or a custom cadence.
+
+This folder holds 16 community workflow examples built that way. A few of the things people used them for:
+
+- Scheduled research: [Polymarket Signal Scanner](polymarket-signal-scanner/README.md) scanned active prediction markets on a cadence and ranked the highest-signal candidates on each run.
+- Tight time windows: [BTC Hourly Stop-Loss](btc-hourly-sl/README.md) ran entry and stop-loss logic from minutes 45 to 58 each hour, then [BTC Hourly Force Sell](btc-hourly-sell/README.md) closed the position at minute 59.
+- Risk triggers: [Emergency Risk Exit](hyperliquid-kill-switch-and-flatten/README.md) cancelled open orders and flattened exposure the moment emergency guardrails were breached.
 
 <div align="center">
 <a href="https://www.youtube.com/watch?v=T47ialzAu_Y">
@@ -12,39 +20,23 @@ This folder holds community workflow examples for Ask Gina. A workflow is a vers
 
 ## Contents
 
-- [How workflows get made](#how-workflows-get-made)
-  - [Fast mode](#fast-mode)
-  - [Pro mode](#pro-mode)
+- [How workflows were made](#how-workflows-were-made)
 - [Planning example: trending Polymarket scanner](#planning-example-trending-polymarket-scanner)
 - [Planning and build rules](#planning-and-build-rules)
 - [Index of workflows in this folder](#index-of-workflows-in-this-folder)
 - [Contributing](#contributing)
 
-## How workflows get made
+## How workflows were made
 
-Create Mode has two paths. Fast mode goes straight from prompt to a reviewed workflow. Pro mode adds a written plan that you approve before any files are written.
+Create Mode was where workflows got planned and built. It had two paths, Fast and Pro, and both ended in the same place: a validated workflow, a passing dry run, and a schedule.
 
-### Fast mode
-
-Fast mode is for straightforward jobs. You write a prompt, Gina runs safety checks, you get a Fast Review of what it built, and then you can schedule it. A typical Fast prompt:
+Fast mode went straight from prompt to a reviewed workflow. You wrote a prompt, Gina ran safety checks, built the workflow, and presented a Fast Review of what it had built before you scheduled it. It suited straightforward jobs where the prompt was the whole specification, for example:
 
 ```text
 Send me a morning crypto market recap every weekday at 8am UK time
 ```
 
-### Pro mode
-
-Pro mode is for workflows that need a written plan before any code exists. The pipeline runs in order: Prompt, Plan, Build, Review, Run, Schedule.
-
-**Prompt.** You pick Pro and describe the job in one or two sentences.
-
-<div align="center">
-<img src="assets/pro-prompt.png" alt="Create Mode home with Pro selected and the prompt: Build a market scanner that finds trending prediction markets on Polymarket" width="860">
-<br>
-<sub>Create Mode home, Pro selected, with the scanner prompt filled in.</sub>
-</div>
-
-**Plan.** Gina drafts a plan and streams it into the builder. The right pane shows a Plan Preview card with the workflow title, its shape ("Triggered scanner workflow"), the goal, and the proposed structure. Nothing is implemented yet: the sticky footer reads "Approval moves Gina from planning into implementation mode", with three actions: Refine, Approve & Edit, and Approve.
+Pro mode added a written plan that you approved before any code existed, and its pipeline ran in order: Prompt, Plan, Build, Review, Run, Schedule. You described the job in a sentence or two, and Gina drafted a plan and streamed it into the builder as a Plan Preview card: the workflow title, its shape (for example "Triggered scanner workflow"), the goal, and a numbered checklist of implementation steps. Nothing was implemented at this point. The sticky footer read "Approval moves Gina from planning into implementation mode" and offered three actions: Refine, Approve & Edit, and Approve. Pro mode did not write workflow files until you approved the plan.
 
 <div align="center">
 <img src="assets/plan-preview.png" alt="Automation Builder at the Plan stage, with the Plan Preview card showing goal and workflow shape, and the approval footer" width="860">
@@ -52,33 +44,11 @@ Pro mode is for workflows that need a written plan before any code exists. The p
 <sub>The Plan Preview card: title, workflow shape, goal, and the approval footer.</sub>
 </div>
 
-Scrolling the preview shows the numbered checklist of steps the implementation will follow. Approving here is the gate: Pro mode does not write workflow files until you approve the plan.
-
-<div align="center">
-<img src="assets/plan-steps.png" alt="Plan Preview scrolled to the numbered checklist: define inputs, gather market data, compute trending score, format results, future extensions" width="860">
-<br>
-<sub>The plan's numbered checklist, with the Approve footer still in view.</sub>
-</div>
-
-**Build and Review.** After approval, Gina writes the workflow file and validates it. The Review stage shows the workflow's nodes, and each node's Code tab exposes the actual TypeScript, so you can read exactly what will run before anything executes.
-
-<div align="center">
-<img src="assets/review-code.png" alt="Review stage for Polymarket Trending Scanner, with the Scan Markets node's Code tab open showing TypeScript input handling" width="860">
-<br>
-<sub>Review stage: the Scan Markets node with its Code tab open, and the dry-run notice above the Run button.</sub>
-</div>
-
-**Run and Schedule.** The first run is a dry run: real data sources and parsing run normally, while transaction steps are simulated. Scheduling comes after a passing dry run. Once the live run tab shows "Dry run passed", you pick a cadence (every 5 or 15 minutes, hourly, daily, or a custom schedule) and schedule the workflow.
-
-<div align="center">
-<img src="assets/live-run-schedule.png" alt="Live run tab showing a passed dry run with the run JSON, next to the scheduling sidebar with cadence options" width="860">
-<br>
-<sub>A passed dry run with its output JSON, and the scheduling sidebar ready to set a cadence.</sub>
-</div>
+After approval, Gina wrote the workflow file and validated it. The Review stage showed the workflow's nodes, and each node's Code tab exposed the actual TypeScript, so you could read exactly what would run before anything executed. The first run was always a dry run: real data sources and parsing ran normally while transaction steps were simulated. Scheduling came after a passing dry run. Once the run tab showed "Dry run passed", you picked a cadence (anywhere from every 30 seconds to hourly, daily, or a custom schedule) and scheduled the workflow.
 
 ## Planning example: trending Polymarket scanner
 
-This is the plan behind the video above, written in the same grouped-bullet shape the Plan Preview uses. The prompt:
+This is the plan behind the video above, written in the same grouped-bullet shape the Plan Preview used. The prompt:
 
 ```text
 Build a market scanner that finds trending prediction markets on Polymarket
@@ -120,22 +90,22 @@ Future extensions (optional follow-on work, not required steps): scheduled scans
 - Delivery preference: report artifact only, a console summary, or an alert-style output.
 
 **Approval**
-- The footer states the handoff plainly: "Approval moves Gina from planning into implementation mode."
-- Three actions are available: Refine, Approve & Edit, and Approve.
+- The footer stated the handoff plainly: "Approval moves Gina from planning into implementation mode."
+- Three actions were available: Refine, Approve & Edit, and Approve.
 
-**What this became.** The video builds a workflow titled Polymarket Trending Scanner. The closest example already in this repository is [Polymarket Signal Scanner](polymarket-signal-scanner/README.md), which scans active markets, ranks high-signal candidates, and stores shortlist snapshots. [Polymarket Market Hygiene Scan](polymarket-market-hygiene-scan/README.md) is a related read-only scan that focuses on deduplicating event variants and flagging thin books.
+**What this became.** The video built a workflow titled Polymarket Trending Scanner. The closest example in this repository is [Polymarket Signal Scanner](polymarket-signal-scanner/README.md), which scans active markets, ranks high-signal candidates, and stores shortlist snapshots. [Polymarket Market Hygiene Scan](polymarket-market-hygiene-scan/README.md) is a related read-only scan that deduplicates event variants and flags thin books.
 
 ## Planning and build rules
 
-Create Mode follows a small set of rules when planning and building. They are worth knowing when you read or write examples in this folder.
+Create Mode followed a small set of rules when planning and building. They are worth knowing when you read or write examples in this folder.
 
-- Plan first. Plans use grouped bullets, not a long flat list, and Gina asks a question only when a missing decision blocks the plan.
-- No implementation before approval: no workflow files, no validate, no run until the plan is approved. One workflow target per turn.
-- After approval, workflows are TypeScript `defineWorkflow` files at `automations/workflows/<id>@latest.ts`, with required fields version, id, name, stateFiles, and steps. Allowed step types are ts, sql, kv, host, and bash. Host tools come from the product's canonical list; do not invent tool names. In this repository, the copyable source for each example lives at `workflows/<workflow-folder>/references/<artifact>@latest.ts`.
-- After each write, validate and then run. If either fails, patch the same file, and stop after at most two repair attempts unless the user asks to continue.
-- Trading and transfer tools are dry-run by default. They go live only when a run is invoked with `--live`, and only after an explicit request for a live run.
-- Before a workflow is called ready, its trigger, inputs, outputs, side effects, and failure modes are summarised.
-- Scratch and debug files are cleaned up before finishing; nothing ad-hoc is left outside the canonical workflow file.
+- Plan first, in grouped bullets; Gina asked a question only when a missing decision blocked the plan.
+- No implementation before approval: no workflow files, no validate, no run. One workflow target per turn.
+- Workflows are TypeScript `defineWorkflow` files at `automations/workflows/<id>@latest.ts`, with required fields version, id, name, stateFiles, and steps. Allowed step types: ts, sql, kv, host, and bash, with host tools drawn from the product's canonical list (do not invent tool names). In this repository, the copyable source for each example lives at `workflows/<workflow-folder>/references/<artifact>@latest.ts`.
+- After each write, the workflow was validated and then run. On failure, the same file was patched, and work stopped after at most two repair attempts unless you asked to continue.
+- Trading and transfer tools were dry-run by default; `--live` applied only after an explicit request for a live run.
+- Before a workflow was called ready, its trigger, inputs, outputs, side effects, and failure modes were summarised.
+- Scratch and debug files were cleaned up before finishing; nothing ad-hoc was left outside the canonical workflow file.
 
 ## Index of workflows in this folder
 
