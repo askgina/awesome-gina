@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "type": "grok-bot-template",
+  "id": "football-manager",
+  "name": "Football Manager",
+  "version": "1.0.0",
+  "status": "experimental",
+  "license": "NOASSERTION",
+  "summary": "Screens football match markets on Ask Gina / Polymarket each morning, grades every ticket on form, injuries and xG, and proposes one sized Best lean. Trades only when you confirm.",
+  "tags": ["grok-bot-template", "football", "soccer", "polymarket", "predictions", "gina"],
+  "profile": "profile.md",
+  "gettingStarted": "getting-started",
+  "skills": [
+    { "id": "getting-started", "path": "skills/getting-started/SKILL.md" },
+    { "id": "football-pregame-analysis", "path": "skills/football-pregame-analysis/SKILL.md" },
+    { "id": "football-match-screen", "path": "skills/football-match-screen/SKILL.md" },
+    { "id": "fotmob-live-match-analysis", "path": "skills/fotmob-live-match-analysis/SKILL.md" },
+    { "id": "football-post-ko-take-profit-routine", "path": "skills/football-post-ko-take-profit-routine/SKILL.md" },
+    { "id": "football-trade-journal", "path": "skills/football-trade-journal/SKILL.md" }
+  ],
+  "routines": [
+    {
+      "id": "daily-am-football-scan",
+      "path": "routines/daily-am-football-scan.md",
+      "kind": "recurring",
+      "schedule": "0 8 * * *",
+      "timezone": "<YOUR_TIMEZONE>",
+      "timing": "flexible",
+      "placesTrades": false
+    },
+    {
+      "id": "post-kickoff-take-profit",
+      "path": "routines/post-kickoff-take-profit.md",
+      "kind": "one-shot",
+      "schedule": "<MINUTE> <HOUR> <DAY> <MONTH> *",
+      "timezone": "<YOUR_TIMEZONE>",
+      "createdBy": "bot, after a confirmed fill"
+    },
+    {
+      "id": "live-draw-watch",
+      "path": "routines/live-draw-watch.md",
+      "kind": "temporary",
+      "schedule": "*/5 * * * *",
+      "timezone": "<YOUR_TIMEZONE>",
+      "createdBy": "bot, after a confirmed draw fill"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Gina Predictions MCP",
+      "url": "https://askgina.ai/ai/predictions/mcp",
+      "docs": "https://docs.askgina.ai/predictions-mcp/index",
+      "required": true,
+      "purpose": "Market search, prices, order books, trading and resting orders"
+    },
+    {
+      "name": "Notion",
+      "required": false,
+      "purpose": "Optional fill-time trade journal, see journal/notion-journal-schema.md"
+    }
+  ],
+  "publicSources": [
+    "FotMob (https://www.fotmob.com)",
+    "SofaScore (https://www.sofascore.com)",
+    "Web search for injuries, suspensions and bookmaker odds"
+  ],
+  "placeholders": [
+    "<OWNER_NAME>",
+    "<YOUR_TIMEZONE>",
+    "<YOUR_SIZE_FLAG>",
+    "<YOUR_WALLET_LABEL>",
+    "<YOUR_NOTION_TRADE_JOURNAL>",
+    "<YOUR_NOTION_DATA_SOURCE_ID>"
+  ],
+  "assets": ["assets/daily-slate.png", "assets/workflow.png"],
+  "disclaimer": "Research and execution support only. Not financial advice."
+}
