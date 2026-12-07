@@ -12,6 +12,7 @@ Up: [Awesome Gina Index](../../README.md)
 ## Trading
 
 - [Weather Bond Rotator Workflow](../../workflows/weather-bond-rotator/README.md) - Rotate exact Polymarket weather close-to-bond watchers and emit gated dry-run trade intents.
+- [BTC 5m Polymarket x Hyperliquid Runtime Pack](../../workflows/btc-5m-pm-hl-runtime-pack/README.md) - Four-workflow pack: scan, passive Polymarket placement, Hyperliquid perp hedging of filled inventory, and daily attribution for BTC 5-minute markets. Experimental.
 - [Signal Prediction Stop-Loss v2 Workflow](../../workflows/signal-prediction-stoploss-v2/README.md) - Attempt 15m BTC signal trades and monitor filled positions with stop-loss logic.
 - [BTC Hourly Stop-Loss Workflow](../../workflows/btc-hourly-sl/README.md) - Run BTC hourly entry/stop-loss logic from :45 through :58 each hour (UTC).
 - [BTC Hourly Force Sell Workflow](../../workflows/btc-hourly-sell/README.md) - Force-close BTC hourly position at :59 each hour and clear state on confirmed exit.

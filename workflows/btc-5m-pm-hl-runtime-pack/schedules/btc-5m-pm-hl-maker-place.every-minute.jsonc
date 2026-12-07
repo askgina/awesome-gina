@@ -1,0 +1,51 @@
+// Draft createScheduledPrompt payload for this lane.
+// Validate exact target/schedule field names once locally.
+
+{
+  "name": "btc-5m-pm-hl-maker-place-every-minute",
+  "trigger": {
+    "type": "time",
+    "schedule": {
+      "type": "custom_interval",
+      "every": 1,
+      "unit": "minute",
+      "timezone": "UTC",
+    },
+  },
+  "target": {
+    "type": "workflow",
+    "workflowId": "btc-5m-pm-hl-maker-place",
+    "input": {
+      "asset": "BTC",
+      "timeframe": "5min",
+      "selection": "current",
+      "liveExecution": true,
+      "minEdgePct": 0.028,
+      "pmOrderUsd": 5,
+      "hedgeEta": 0.35,
+      "pmMaxOpenOrders": 1,
+      "maxAnnualizedVol": 1.25,
+      "allowProxyAnchorLive": false,
+      "realizedVolEwmaLambda": 0.93,
+      "regimeShortVolReturnCount": 4,
+      "probabilityAdaptiveEdgeSlopePct": 0.04,
+      "maxGrossBtcDeltaUsd": 200,
+      "maxHedgeStepUsd": 100,
+      "reverseHedgeBandUsd": 60,
+      "reverseConfirmCycles": 2,
+      "flattenBeforeReverse": true,
+    },
+    "summary": true,
+    "live": true,
+  },
+  "metadata": {
+    "agent": {
+      "name": "predictions",
+      "strategy": "fixed",
+    },
+    "capitalProfile": {
+      "polymarketUsd": 250,
+      "hyperliquidUsd": 150,
+    },
+  },
+}
