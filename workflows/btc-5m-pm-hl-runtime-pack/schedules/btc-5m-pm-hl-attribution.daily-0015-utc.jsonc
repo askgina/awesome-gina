@@ -1,0 +1,26 @@
+// Draft createScheduledPrompt payload for this lane.
+// Validate exact target/schedule field names once locally.
+
+{
+  "name": "btc-5m-pm-hl-attribution-daily-0015-utc",
+  "trigger": {
+    "type": "time",
+    "schedule": {
+      "type": "daily",
+      "time": "00:15:00",
+      "timezone": "UTC"
+    }
+  },
+  "target": {
+    "type": "workflow",
+    "workflowId": "btc-5m-pm-hl-attribution",
+    "input": {
+      "asset": "BTC",
+      "lookbackDays": 7,
+      "tradeLimit": 500,
+      "hedgeBandUsd": 30
+    },
+    "summary": true,
+    "live": false
+  }
+}

@@ -1,0 +1,45 @@
+// Draft createScheduledPrompt payload for this lane.
+// Validate exact target/schedule field names once locally.
+
+{
+  "name": "btc-5m-pm-hl-inventory-sync-every-minute",
+  "trigger": {
+    "type": "time",
+    "schedule": {
+      "type": "custom_interval",
+      "every": 1,
+      "unit": "minute",
+      "timezone": "UTC",
+    },
+  },
+  "target": {
+    "type": "workflow",
+    "workflowId": "btc-5m-pm-hl-inventory-sync",
+    "input": {
+      "asset": "BTC",
+      "timeframe": "5min",
+      "selection": "current",
+      "liveExecution": true,
+      "hedgeEta": 0.35,
+      "hedgeBandUsd": 30,
+      "maxGrossBtcDeltaUsd": 200,
+      "maxHedgeStepUsd": 100,
+      "reverseHedgeBandUsd": 60,
+      "reverseConfirmCycles": 2,
+      "flattenBeforeReverse": true,
+      "cancelPmOrdersBeforeExpirySec": 45,
+    },
+    "summary": true,
+    "live": true,
+  },
+  "metadata": {
+    "agent": {
+      "name": "perps",
+      "strategy": "fixed",
+    },
+    "capitalProfile": {
+      "polymarketUsd": 250,
+      "hyperliquidUsd": 150,
+    },
+  },
+}

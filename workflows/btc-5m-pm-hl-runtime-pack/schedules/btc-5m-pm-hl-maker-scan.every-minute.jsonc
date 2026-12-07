@@ -1,0 +1,45 @@
+// Draft createScheduledPrompt payload for this lane.
+// Validate exact target/schedule field names once locally.
+
+{
+  "name": "btc-5m-pm-hl-maker-scan-every-minute",
+  "trigger": {
+    "type": "time",
+    "schedule": {
+      "type": "custom_interval",
+      "every": 1,
+      "unit": "minute",
+      "timezone": "UTC"
+    }
+  },
+  "target": {
+    "type": "workflow",
+    "workflowId": "btc-5m-pm-hl-maker-scan",
+    "input": {
+      "asset": "BTC",
+      "timeframe": "5min",
+      "selection": "current",
+      "minEdgePct": 0.028,
+      "pmOrderUsd": 5,
+      "maxAnnualizedVol": 1.25,
+      "hedgeEta": 0.35,
+      "maxGrossBtcDeltaUsd": 200,
+      "realizedVolEwmaLambda": 0.93,
+      "regimeShortVolReturnCount": 4,
+      "probabilityAdaptiveEdgeSlopePct": 0.04,
+      "liveExecution": false
+    },
+    "summary": true,
+    "live": false
+  },
+  "metadata": {
+    "agent": {
+      "name": "predictions",
+      "strategy": "fixed"
+    },
+    "capitalProfile": {
+      "polymarketUsd": 250,
+      "hyperliquidUsd": 150
+    }
+  }
+}
