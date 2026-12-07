@@ -17,6 +17,7 @@ For a walkthrough of how Create Mode plans and builds these workflows, plus an i
 - [BTC 5m Polymarket x Hyperliquid Runtime Pack](../../workflows/btc-5m-pm-hl-runtime-pack/README.md) - Four-workflow pack: scan, passive Polymarket placement, Hyperliquid perp hedging of filled inventory, and daily attribution for BTC 5-minute markets. Experimental.
 - [Polymarket Copy Trade Workflow](../../workflows/polymarket-copy-trade/README.md) - Mirror Polymarket leader-wallet trades from a Gravia webhook with capped follower sizing.
 - [Signal Prediction Stop-Loss v2 Workflow](../../workflows/signal-prediction-stoploss-v2/README.md) - Attempt 15m BTC signal trades and monitor filled positions with stop-loss logic.
+- [TradFi Sniper Workflow](../../workflows/tradfi-sniper/README.md) - Rotate Struct close_to_bond hooks for TradFi Up/Down markets and buy qualifying prediction outcomes.
 - [BTC Hourly Stop-Loss Workflow](../../workflows/btc-hourly-sl/README.md) - Run BTC hourly entry/stop-loss logic from :45 through :58 each hour (UTC).
 - [BTC Hourly Force Sell Workflow](../../workflows/btc-hourly-sell/README.md) - Force-close BTC hourly position at :59 each hour and clear state on confirmed exit.
 - [Daily Trend Reversal Workflow](../../workflows/hl-ha-daily-ema7-riskflip/README.md) - Trade daily Hyperliquid trend reversals with bounded sizing, stale-order cleanup, and protective stops.
