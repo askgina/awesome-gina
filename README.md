@@ -9,6 +9,7 @@ Community-curated strategies, recipes, workflows, skills, and filesystem pattern
 - [Workflows](docs/categories/workflows.md)
 - [Skills](docs/categories/skills.md)
 - [Filesystem](docs/categories/filesystem.md)
+- [Templates](docs/categories/templates.md)
 - [Prompts](docs/prompts/)
 - [Submission Wizard Prompt](docs/prompts/submission-wizard-prompt.md)
 - [Examples](docs/categories/examples.md)
@@ -22,6 +23,7 @@ Community-curated strategies, recipes, workflows, skills, and filesystem pattern
    - `strategy`: `strategies/<subcategory>/<entry-slug>.md`
    - `workflow`: `workflows/<workflow-folder>/README.md` with runnable source in `workflows/<workflow-folder>/references/<artifact>@latest.ts`
    - `skill` and `filesystem`: `skills/community/<category>/<entry-slug>.md` (default) or `skills/official/<category>/<entry-slug>.md` (synced/exported)
+   - `template` (complete bot setups): `templates/<platform>/<template-slug>/README.md`, see [templates/README.md](templates/README.md)
 4. For `recipe`, `strategy`, and `workflow`, include primitive metadata fields: `slug`, `version`, `visibility`, `publicUrl`, and `relationships`.
 5. Run `ruby scripts/validate_primitives.rb`.
 6. Open a PR using the repository PR template.
