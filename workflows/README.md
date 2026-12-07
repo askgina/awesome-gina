@@ -4,10 +4,10 @@ Gina Workflows enable users to run automations that were defined either in plain
 
 Before anything ran for real, you tested the workflow in Gina's sandbox. A sandbox run was a dry run: live data sources and parsing ran normally, but there were no real-money side effects unless you explicitly asked for a live run. Once a dry run passed, you scheduled the workflow to fire on a trigger (for example, when BTC dropped 5%) or on any time interval down to the second: every 30 seconds, every minute, hourly, daily, or a custom cadence.
 
-This folder holds 16 community workflow examples built that way. A few of the things people used them for:
+This folder holds 17 community workflow examples built that way. A few of the things people used them for:
 
+- Code on a granular interval: [BTC 5m Polymarket x Hyperliquid Runtime Pack](btc-5m-pm-hl-runtime-pack/README.md) ran four code-based lanes every minute (scan, place, and hedge) plus a daily attribution review.
 - Scheduled research: [Polymarket Signal Scanner](polymarket-signal-scanner/README.md) scanned active prediction markets on a cadence and ranked the highest-signal candidates on each run.
-- Tight time windows: [BTC Hourly Stop-Loss](btc-hourly-sl/README.md) ran entry and stop-loss logic from minutes 45 to 58 each hour, then [BTC Hourly Force Sell](btc-hourly-sell/README.md) closed the position at minute 59.
 - Risk triggers: [Emergency Risk Exit](hyperliquid-kill-switch-and-flatten/README.md) cancelled open orders and flattened exposure the moment emergency guardrails were breached.
 
 <div align="center">
@@ -123,6 +123,7 @@ Create Mode followed a small set of rules when planning and building. They are w
 | Workflow | Description |
 | --- | --- |
 | [Weather Bond Rotator](weather-bond-rotator/README.md) | Rotate exact Polymarket weather close-to-bond watchers and emit gated dry-run trade intents. |
+| [BTC 5m Polymarket x Hyperliquid Runtime Pack](btc-5m-pm-hl-runtime-pack/README.md) | Four-workflow pack that prices BTC 5-minute Polymarket markets off Hyperliquid, places passive Polymarket orders, hedges filled inventory with the Hyperliquid BTC perp, and reviews results daily. Experimental. |
 | [Signal Prediction Stop-Loss v2](signal-prediction-stoploss-v2/README.md) | Attempt 15m BTC signal trades and monitor filled positions with stop-loss exits. |
 | [BTC Hourly Stop-Loss](btc-hourly-sl/README.md) | Run BTC hourly entry and stop-loss logic from minutes 45-58 each hour. |
 | [BTC Hourly Force Sell](btc-hourly-sell/README.md) | Force-close the BTC hourly position at minute 59 and clear state on a confirmed exit. |
