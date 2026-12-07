@@ -1,6 +1,6 @@
 # Workflows
 
-Gina Workflows was for running automations that you defined either in plain language or in code. You described a job once, as a prompt or as a TypeScript `defineWorkflow` file, and Gina turned it into a versioned workflow it could validate, run, and schedule on your behalf.
+Gina Workflows enable users to run automations that were defined either in plain language or in code. You described a job once, as a prompt or as a TypeScript `defineWorkflow` file, and Gina turned it into a versioned workflow it could validate, run, and schedule on your behalf.
 
 Before anything ran for real, you tested the workflow in Gina's sandbox. A sandbox run was a dry run: live data sources and parsing ran normally, but there were no real-money side effects unless you explicitly asked for a live run. Once a dry run passed, you scheduled the workflow to fire on a trigger (for example, when BTC dropped 5%) or on any time interval down to the second: every 30 seconds, every minute, hourly, daily, or a custom cadence.
 
